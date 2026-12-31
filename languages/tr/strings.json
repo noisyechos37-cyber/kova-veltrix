@@ -1,0 +1,5 @@
+{
+  "language_code": "tr",
+  "language_name": "Türkçe",
+  "ui": {"send":"Gönder","chat_placeholder":"Kova'ya istediğinizi sorun…","gen_script":"Betik","gen_scene":"Sahne","gen_game":"Oyun","gen_enemy":"Düşman","gen_weapon":"Silah","voice":"Ses","stop":"Durdur","status_ready":"Hazır","status_connecting":"Bağlanıyor…","welcome":"Kova Veltrix'e Hoş Geldiniz","philosophy_label":"Geliştirme Felsefesi","language_label":"Dil","ai_name_label":"Yapay Zeka Adı","finish":"Başla","feedback_title":"Bu yanıtı değerlendir","submit":"Gönder","cancel":"İptal","dark_mode":"Karanlık mod","light_mode":"Açık mod"}
+}

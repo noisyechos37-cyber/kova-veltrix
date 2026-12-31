@@ -1,0 +1,5 @@
+{
+  "language_code": "sv",
+  "language_name": "Svenska",
+  "ui": {"send":"Skicka","chat_placeholder":"Fråga Kova vad som helst…","gen_script":"Skript","gen_scene":"Scen","gen_game":"Spel","gen_enemy":"Fiende","gen_weapon":"Vapen","voice":"Röst","stop":"Stopp","status_ready":"Redo","status_connecting":"Ansluter…","welcome":"Välkommen till Kova Veltrix","philosophy_label":"Utvecklingsfilosofi","language_label":"Språk","ai_name_label":"AI-namn","finish":"Kom igång","feedback_title":"Betygsätt det här svaret","submit":"Skicka","cancel":"Avbryt","dark_mode":"Mörkt läge","light_mode":"Ljust läge"}
+}

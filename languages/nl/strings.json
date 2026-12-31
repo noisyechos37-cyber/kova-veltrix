@@ -1,0 +1,5 @@
+{
+  "language_code": "nl",
+  "language_name": "Nederlands",
+  "ui": {"send":"Verzenden","chat_placeholder":"Vraag Kova van alles…","gen_script":"Script","gen_scene":"Scène","gen_game":"Spel","gen_enemy":"Vijand","gen_weapon":"Wapen","voice":"Stem","stop":"Stop","status_ready":"Klaar","status_connecting":"Verbinden…","welcome":"Welkom bij Kova Veltrix","philosophy_label":"Ontwikkelfilosofie","language_label":"Taal","ai_name_label":"AI-naam","finish":"Aan de slag","feedback_title":"Beoordeel dit antwoord","submit":"Versturen","cancel":"Annuleren","dark_mode":"Donkere modus","light_mode":"Lichte modus"}
+}

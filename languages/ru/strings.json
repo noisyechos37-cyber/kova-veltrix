@@ -1,0 +1,5 @@
+{
+  "language_code": "ru",
+  "language_name": "Русский",
+  "ui": {"send":"Отправить","chat_placeholder":"Спросите Kova что угодно…","gen_script":"Скрипт","gen_scene":"Сцена","gen_game":"Игра","gen_enemy":"Враг","gen_weapon":"Оружие","voice":"Голос","stop":"Стоп","status_ready":"Готово","status_connecting":"Подключение…","welcome":"Добро пожаловать в Kova Veltrix","philosophy_label":"Философия разработки","language_label":"Язык","ai_name_label":"Имя ИИ","finish":"Начать","feedback_title":"Оцените этот ответ","submit":"Отправить","cancel":"Отмена","dark_mode":"Тёмный режим","light_mode":"Светлый режим"}
+}

@@ -1,0 +1,5 @@
+{
+  "language_code": "ja",
+  "language_name": "日本語",
+  "ui": {"send":"送信","chat_placeholder":"Kovaに何でも聞いてください…","gen_script":"スクリプト","gen_scene":"シーン","gen_game":"ゲーム","gen_enemy":"敵","gen_weapon":"武器","voice":"音声","stop":"停止","status_ready":"準備完了","status_connecting":"接続中…","welcome":"Kova Veltrixへようこそ","philosophy_label":"開発理念","language_label":"言語","ai_name_label":"AI名","finish":"始める","feedback_title":"この回答を評価する","submit":"送信","cancel":"キャンセル","dark_mode":"ダークモード","light_mode":"ライトモード"}
+}

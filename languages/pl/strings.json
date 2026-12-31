@@ -1,0 +1,5 @@
+{
+  "language_code": "pl",
+  "language_name": "Polski",
+  "ui": {"send":"Wyślij","chat_placeholder":"Zapytaj Kovę o cokolwiek…","gen_script":"Skrypt","gen_scene":"Scena","gen_game":"Gra","gen_enemy":"Wróg","gen_weapon":"Broń","voice":"Głos","stop":"Stop","status_ready":"Gotowy","status_connecting":"Łączenie…","welcome":"Witaj w Kova Veltrix","philosophy_label":"Filozofia rozwoju","language_label":"Język","ai_name_label":"Nazwa AI","finish":"Zaczynaj","feedback_title":"Oceń tę odpowiedź","submit":"Prześlij","cancel":"Anuluj","dark_mode":"Tryb ciemny","light_mode":"Tryb jasny"}
+}

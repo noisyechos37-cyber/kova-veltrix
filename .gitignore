@@ -1,0 +1,63 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+ENV/
+*.egg-info/
+dist/
+build/
+.eggs/
+pip-wheel-metadata/
+*.whl
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Kova runtime data (stays on each user's machine)
+~/.kova_veltrix/
+
+# IDE / editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Godot
+.godot/
+*.import
+export_presets.cfg
+*.translation
+
+# Logs
+*.log
+logs/
+
+# Dist / AppImage build artefacts
+dist/
+build/AppDir/
+build/appimagetool
+*.AppImage
+
+# LoRA training artefacts
+*.gguf
+*.ggml
+*.bin
+checkpoints/
+
+# Knowledge base (auto-generated, stored locally)
+knowledge_snapshot.json
+
+# Secrets
+*.pem
+*.key
+*.p12

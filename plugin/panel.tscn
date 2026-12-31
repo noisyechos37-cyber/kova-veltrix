@@ -1,0 +1,71 @@
+[gd_scene load_steps=3 format=3 uid="uid://kova_panel"]
+
+[ext_resource type="Script" path="res://addons/kova_veltrix/panel.gd" id="1"]
+[ext_resource type="Script" path="res://addons/kova_veltrix/theme_toggle.gd" id="2"]
+
+[node name="KovaPanel" type="Control"]
+custom_minimum_size = Vector2(320, 600)
+script = ExtResource("1")
+
+[node name="VBox" type="VBoxContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 0.0
+offset_bottom = 0.0
+
+[node name="Toolbar" type="HBoxContainer" parent="VBox"]
+custom_minimum_size = Vector2(0, 36)
+
+[node name="GenScriptBtn" type="Button" parent="VBox/Toolbar"]
+text = "📜 Script"
+tooltip_text = "Generate a GDScript"
+
+[node name="GenSceneBtn" type="Button" parent="VBox/Toolbar"]
+text = "🏗 Scene"
+tooltip_text = "Generate a Scene"
+
+[node name="GenGameBtn" type="Button" parent="VBox/Toolbar"]
+text = "🎮 Game"
+tooltip_text = "Generate a Game Plan"
+
+[node name="GenEnemyBtn" type="Button" parent="VBox/Toolbar"]
+text = "👾 Enemy"
+tooltip_text = "Generate an Enemy"
+
+[node name="GenWeaponBtn" type="Button" parent="VBox/Toolbar"]
+text = "⚔ Weapon"
+tooltip_text = "Generate a Weapon"
+
+[node name="ThemeToggle" type="Button" parent="VBox/Toolbar"]
+text = "🌙"
+tooltip_text = "Toggle dark / light theme"
+script = ExtResource("2")
+
+[node name="ChatLog" type="RichTextLabel" parent="VBox"]
+size_flags_vertical = 3
+bbcode_enabled = true
+scroll_following = true
+custom_minimum_size = Vector2(0, 300)
+
+[node name="AssetBrowser" type="Control" parent="VBox"]
+custom_minimum_size = Vector2(0, 80)
+
+[node name="InputRow" type="HBoxContainer" parent="VBox"]
+
+[node name="Input" type="LineEdit" parent="VBox/InputRow"]
+size_flags_horizontal = 3
+placeholder_text = "Ask Kova anything…"
+
+[node name="SendBtn" type="Button" parent="VBox/InputRow"]
+text = "Send"
+
+[node name="VoiceBtn" type="Button" parent="VBox/InputRow"]
+text = "🎤 Voice"
+
+[node name="StatusBar" type="HBoxContainer" parent="VBox"]
+custom_minimum_size = Vector2(0, 24)
+
+[node name="StatusLabel" type="Label" parent="VBox/StatusBar"]
+size_flags_horizontal = 3
+text = "Initialising…"

@@ -1,0 +1,5 @@
+{
+  "language_code": "ko",
+  "language_name": "한국어",
+  "ui": {"send":"보내기","chat_placeholder":"Kova에게 무엇이든 물어보세요…","gen_script":"스크립트","gen_scene":"씬","gen_game":"게임","gen_enemy":"적","gen_weapon":"무기","voice":"음성","stop":"중지","status_ready":"준비됨","status_connecting":"연결 중…","welcome":"Kova Veltrix에 오신 것을 환영합니다","philosophy_label":"개발 철학","language_label":"언어","ai_name_label":"AI 이름","finish":"시작하기","feedback_title":"이 응답 평가하기","submit":"제출","cancel":"취소","dark_mode":"다크 모드","light_mode":"라이트 모드"}
+}

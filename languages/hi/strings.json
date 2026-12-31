@@ -1,0 +1,5 @@
+{
+  "language_code": "hi",
+  "language_name": "हिन्दी",
+  "ui": {"send":"भेजें","chat_placeholder":"Kova से कुछ भी पूछें…","gen_script":"स्क्रिप्ट","gen_scene":"दृश्य","gen_game":"खेल","gen_enemy":"दुश्मन","gen_weapon":"हथियार","voice":"आवाज़","stop":"रोकें","status_ready":"तैयार","status_connecting":"कनेक्ट हो रहा है…","welcome":"Kova Veltrix में आपका स्वागत है","philosophy_label":"विकास दर्शन","language_label":"भाषा","ai_name_label":"AI का नाम","finish":"शुरू करें","feedback_title":"इस उत्तर को रेट करें","submit":"सबमिट करें","cancel":"रद्द करें","dark_mode":"डार्क मोड","light_mode":"लाइट मोड"}
+}

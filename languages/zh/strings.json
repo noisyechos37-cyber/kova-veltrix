@@ -1,0 +1,5 @@
+{
+  "language_code": "zh",
+  "language_name": "中文",
+  "ui": {"send":"发送","chat_placeholder":"问问Kova任何问题…","gen_script":"脚本","gen_scene":"场景","gen_game":"游戏","gen_enemy":"敌人","gen_weapon":"武器","voice":"语音","stop":"停止","status_ready":"就绪","status_connecting":"连接中…","welcome":"欢迎使用 Kova Veltrix","philosophy_label":"开发理念","language_label":"语言","ai_name_label":"AI名称","finish":"开始","feedback_title":"评价此回答","submit":"提交","cancel":"取消","dark_mode":"深色模式","light_mode":"浅色模式"}
+}

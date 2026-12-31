@@ -1,0 +1,5 @@
+{
+  "language_code": "fr",
+  "language_name": "Français",
+  "ui": {"send":"Envoyer","chat_placeholder":"Posez une question à Kova…","gen_script":"Script","gen_scene":"Scène","gen_game":"Jeu","gen_enemy":"Ennemi","gen_weapon":"Arme","voice":"Voix","stop":"Arrêter","status_ready":"Prêt","status_connecting":"Connexion…","welcome":"Bienvenue dans Kova Veltrix","philosophy_label":"Philosophie de développement","language_label":"Langue","ai_name_label":"Nom de l'IA","finish":"Commencer","feedback_title":"Évaluer cette réponse","submit":"Soumettre","cancel":"Annuler","dark_mode":"Mode sombre","light_mode":"Mode clair"}
+}

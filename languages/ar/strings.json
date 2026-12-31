@@ -1,0 +1,5 @@
+{
+  "language_code": "ar",
+  "language_name": "العربية",
+  "ui": {"send":"إرسال","chat_placeholder":"اسأل كوفا أي شيء…","gen_script":"سكريبت","gen_scene":"مشهد","gen_game":"لعبة","gen_enemy":"عدو","gen_weapon":"سلاح","voice":"صوت","stop":"إيقاف","status_ready":"جاهز","status_connecting":"جارٍ الاتصال…","welcome":"مرحباً بك في Kova Veltrix","philosophy_label":"فلسفة التطوير","language_label":"اللغة","ai_name_label":"اسم الذكاء الاصطناعي","finish":"ابدأ","feedback_title":"قيّم هذه الإجابة","submit":"إرسال","cancel":"إلغاء","dark_mode":"الوضع الداكن","light_mode":"الوضع الفاتح"}
+}
