@@ -1,0 +1,213 @@
+name: Build & Release Installers
+
+on:
+  push:
+    tags:
+      - "v*.*.*"           # triggers on v0.1.0, v1.0.0, etc.
+  workflow_dispatch:       # lets you trigger manually from GitHub Actions tab
+
+permissions:
+  contents: write          # needed to create releases and upload assets
+
+jobs:
+
+# ── Windows .exe ─────────────────────────────────────────────────────────────
+  build-windows:
+    name: Build Windows Installer (.exe)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Create placeholder assets
+        shell: powershell
+        run: |
+          New-Item -ItemType Directory -Force -Path assets
+          # Create a minimal BMP for the installer banner (replace with real art)
+          $bmp = [System.Drawing.Bitmap]::new(493, 58)
+          $g = [System.Drawing.Graphics]::FromImage($bmp)
+          $g.Clear([System.Drawing.Color]::FromArgb(26, 27, 46))
+          $font = New-Object System.Drawing.Font("Arial", 16, [System.Drawing.FontStyle]::Bold)
+          $brush = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::White)
+          $g.DrawString("Kova Veltrix", $font, $brush, 10, 15)
+          $bmp.Save("assets\installer_banner.bmp")
+          $bmp2 = [System.Drawing.Bitmap]::new(55, 55)
+          $g2 = [System.Drawing.Graphics]::FromImage($bmp2)
+          $g2.Clear([System.Drawing.Color]::FromArgb(124, 92, 191))
+          $bmp2.Save("assets\installer_icon.bmp")
+          # Minimal ICO
+          $bmp3 = [System.Drawing.Bitmap]::new(32, 32)
+          $g3 = [System.Drawing.Graphics]::FromImage($bmp3)
+          $g3.Clear([System.Drawing.Color]::FromArgb(124, 92, 191))
+          $bmp3.Save("assets\icon.ico")
+        continue-on-error: true
+
+      - name: Copy launcher files
+        shell: cmd
+        run: |
+          copy installer\windows\launch.bat launch.bat
+          copy installer\windows\setup_env.bat setup_env.bat
+
+      - name: Install Inno Setup
+        run: choco install innosetup --yes --no-progress
+        shell: cmd
+
+      - name: Build installer
+        shell: cmd
+        run: |
+          mkdir dist\windows
+          iscc installer\windows\kova_veltrix.iss
+
+      - name: Upload Windows artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-installer
+          path: dist/windows/*.exe
+
+
+# ── macOS .dmg ────────────────────────────────────────────────────────────────
+  build-macos:
+    name: Build macOS Installer (.dmg)
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pyinstaller
+
+      - name: Install create-dmg
+        run: brew install create-dmg
+
+      - name: Create placeholder assets
+        run: |
+          mkdir -p assets
+          # Placeholder icon (256x256 purple square with KV text)
+          python3 - << 'EOF'
+          try:
+              from PIL import Image, ImageDraw, ImageFont
+              img = Image.new("RGBA", (256, 256), (26, 27, 46, 255))
+              d = ImageDraw.Draw(img)
+              d.rectangle([20,20,236,236], fill=(124,92,191,255))
+              d.text((80,90), "KV", fill=(255,255,255,255))
+              img.save("assets/icon.png")
+              img.save("assets/icon.icns")
+              dmg_bg = Image.new("RGBA", (600, 400), (26, 27, 46, 255))
+              dmg_bg.save("assets/dmg_background.png")
+          except ImportError:
+              import subprocess
+              subprocess.run(["touch", "assets/icon.png", "assets/icon.icns", "assets/dmg_background.png"])
+          EOF
+        continue-on-error: true
+
+      - name: Build DMG
+        run: |
+          chmod +x installer/macos/build_dmg.sh
+          bash installer/macos/build_dmg.sh
+
+      - name: Upload macOS artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: macos-dmg
+          path: dist/macos/*.dmg
+
+
+# ── Linux .AppImage ───────────────────────────────────────────────────────────
+  build-linux:
+    name: Build Linux AppImage
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y imagemagick fuse libfuse2 || true
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Build AppImage
+        run: |
+          chmod +x installer/linux/build_appimage.sh
+          cd installer/linux
+          bash build_appimage.sh
+
+      - name: Upload Linux artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-appimage
+          path: dist/linux/*.AppImage
+
+
+# ── Create GitHub Release ─────────────────────────────────────────────────────
+  release:
+    name: Publish GitHub Release
+    needs: [build-windows, build-macos, build-linux]
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/tags/')
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: dist/
+
+      - name: Get version from tag
+        id: version
+        run: echo "VERSION=${GITHUB_REF#refs/tags/}" >> $GITHUB_OUTPUT
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "Kova Veltrix ${{ steps.version.outputs.VERSION }}"
+          body: |
+            ## Kova Veltrix ${{ steps.version.outputs.VERSION }}
+
+            ### 📥 Download
+
+            | Platform | File | Notes |
+            |---|---|---|
+            | 🪟 Windows | `KovaVeltrix-*-Windows-Setup.exe` | Double-click to install |
+            | 🍎 macOS | `KovaVeltrix-*-macOS.dmg` | Open and drag to Applications |
+            | 🐧 Linux | `KovaVeltrix-*-Linux-x86_64.AppImage` | `chmod +x` then double-click |
+
+            ### Requirements
+            - [Ollama](https://ollama.ai) must be installed (the Windows installer handles this automatically)
+            - 4GB free disk space for the AI model (downloaded on first run)
+
+            ### What's new
+            See [CHANGELOG.md](https://github.com/noisyechos37-cyber/kova-veltrix/blob/main/CHANGELOG.md)
+          files: |
+            dist/windows-installer/*.exe
+            dist/macos-dmg/*.dmg
+            dist/linux-appimage/*.AppImage
+          draft: false
+          prerelease: ${{ contains(steps.version.outputs.VERSION, 'beta') || contains(steps.version.outputs.VERSION, 'alpha') }}

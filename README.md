@@ -38,7 +38,7 @@ Kova Veltrix is a local-first AI assistant that lives inside the Godot editor. I
 
 👉 **[Full download & setup guide](DOWNLOAD.md)**
 
-📦 **[Download ZIP](https://github.com/noisyechos37-cyber/kova-veltrix/archive/refs/heads/main.zip)** — no Git needed
+📦 **[Download latest release (.exe / .dmg / .AppImage)](https://github.com/noisyechos37-cyber/kova-veltrix/releases/latest)** — one-click installers for every platform
 
 ---
 
